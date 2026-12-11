@@ -1,20 +1,22 @@
 {
-  "name": "tbh-strategist",
+  "name": "the-final-third",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "TBH Strategist — a companion/optimization dashboard for the idle game TBH: Task Bar Hero.",
+  "description": "The Final Third — a football blog covering leagues, the World Cup, clubs, players, transfers, and tactics, with built-in Instagram-ready content cards.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint ."
   },
   "dependencies": {
+    "html-to-image": "^1.11.11",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

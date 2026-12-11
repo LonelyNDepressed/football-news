@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
-// Relative base ('./') keeps the build host-agnostic: it works from a domain
-// root, a GitHub Pages project subpath, Netlify, Vercel, or even file://.
+// BASE_PATH is set by CI to the GitHub Pages subpath (e.g. "/football-news").
+// With a custom domain it's empty, so the site is served from "/".
+const base = `${(process.env.BASE_PATH || '').replace(/\/$/, '')}/`
+
 export default defineConfig({
-  base: './',
+  base,
   plugins: [react()],
   test: {
     environment: 'node',
