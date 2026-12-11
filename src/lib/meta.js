@@ -1,6 +1,9 @@
 import { SITE } from '../config.js'
 import { CATEGORIES, getCategory } from '../data/categories.js'
 import { POSTS, getPost } from '../data/posts.js'
+import { COMPETITIONS, getCompetitionBySlug } from '../data/competitions.js'
+import { SNAPSHOT } from '../data/live.js'
+import { seasonLabel } from './live.js'
 
 const DEFAULT_DESCRIPTION =
   'Football explained in plain English — leagues, the World Cup, clubs, players, transfers, and tactics.'
@@ -13,6 +16,10 @@ export function allRoutes() {
     '/privacy/',
     '/studio/',
     '/search/',
+    '/scores/',
+    '/tables/',
+    '/news/',
+    ...COMPETITIONS.filter((c) => c.table).map((c) => `/tables/${c.slug}/`),
     ...CATEGORIES.map((c) => `/category/${c.slug}/`),
     ...POSTS.map((p) => `/post/${p.slug}/`),
   ]
@@ -44,6 +51,38 @@ export function metaFor(pathname) {
   }
   if (path === '/about') {
     return { title: `About | ${SITE.name}`, description: DEFAULT_DESCRIPTION, type: 'website' }
+  }
+  if (path === '/scores') {
+    return {
+      title: `Football Scores & Fixtures — Premier League, La Liga, Champions League | ${SITE.name}`,
+      description: 'Latest football results and upcoming fixtures across 12 competitions, refreshed every 15 minutes.',
+      type: 'website',
+    }
+  }
+  if (path === '/tables') {
+    return {
+      title: `League Tables — Premier League, La Liga, Serie A, Bundesliga, Ligue 1 | ${SITE.name}`,
+      description: "Up-to-date standings for Europe's top football leagues and the Champions League.",
+      type: 'website',
+    }
+  }
+  if (section === 'tables') {
+    const comp = getCompetitionBySlug(slug)
+    if (comp?.table) {
+      const season = seasonLabel(SNAPSHOT.standings[comp.code])
+      return {
+        title: `${comp.name} Table ${season} — Standings & Top Scorers | ${SITE.name}`.replace('  ', ' '),
+        description: `The latest ${comp.name} table${season ? ` for ${season}` : ''}, plus top scorers, recent results, and upcoming fixtures.`,
+        type: 'website',
+      }
+    }
+  }
+  if (path === '/news') {
+    return {
+      title: `Latest Football News — Headlines Around the Clock | ${SITE.name}`,
+      description: 'The latest football headlines from the biggest outlets, updated around the clock.',
+      type: 'website',
+    }
   }
   if (path === '/privacy') {
     return { title: `Privacy policy | ${SITE.name}`, description: `How ${SITE.name} handles your data.`, type: 'website' }
@@ -97,6 +136,7 @@ export function headTags(pathname, siteUrl) {
       headline: meta.post.title,
       description: meta.post.excerpt,
       datePublished: meta.post.date,
+      dateModified: meta.post.updated || meta.post.date,
       articleSection: getCategory(meta.post.category)?.name,
       mainEntityOfPage: url,
       publisher: { '@type': 'Organization', name: SITE.name },

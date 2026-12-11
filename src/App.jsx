@@ -10,6 +10,10 @@ import AboutPage from './pages/AboutPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
+import ScoresPage from './pages/ScoresPage.jsx'
+import TablesPage from './pages/TablesPage.jsx'
+import TablePage from './pages/TablePage.jsx'
+import NewsPage from './pages/NewsPage.jsx'
 import { metaFor } from './lib/meta.js'
 import { loadAdSense } from './lib/adsense.js'
 
@@ -39,6 +43,10 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/scores" element={<ScoresPage />} />
+          <Route path="/tables" element={<TablesPage />} />
+          <Route path="/tables/:slug" element={<TablePage />} />
+          <Route path="/news" element={<NewsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

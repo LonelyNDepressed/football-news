@@ -13,6 +13,7 @@ import { getPost, getRelatedPosts } from '../data/posts.js'
 import { parseBody, renderBlock, slugify } from '../lib/renderBody.jsx'
 import { formatDate } from '../lib/format.js'
 import { buildCarousel } from '../lib/instagram.js'
+import { SITE } from '../config.js'
 
 // The in-article ad goes just before this subheading (i.e. after two full sections).
 const AD_BEFORE_HEADING = 3
@@ -43,7 +44,14 @@ export default function PostPage() {
             <h1 className="mt-3 font-display text-3xl leading-tight text-ink-900 sm:text-[2.6rem]">{post.title}</h1>
             <p className="mt-4 text-lg text-ink-500">{post.excerpt}</p>
             <p className="mt-4 text-sm text-ink-400">
-              <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readTime}
+              By <span className="font-semibold text-ink-600">{SITE.author}</span> ·{' '}
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated && (
+                <>
+                  {' '}· Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                </>
+              )}{' '}
+              · {post.readTime}
             </p>
           </header>
 
@@ -82,7 +90,7 @@ export default function PostPage() {
 
         <aside className="space-y-6 lg:sticky lg:top-32 lg:self-start">
           {headings.length > 0 && (
-            <nav aria-label="In this article" className="rounded-2xl bg-white p-5 ring-1 ring-ink-100">
+            <nav aria-label="In this article" className="hidden rounded-2xl bg-white p-5 ring-1 ring-ink-100 lg:block">
               <h2 className="text-xs font-bold uppercase tracking-widest text-ink-400">In this article</h2>
               <ol className="mt-3 space-y-2 text-sm">
                 {headings.map((h) => (

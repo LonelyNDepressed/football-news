@@ -1,24 +1,30 @@
 name: Build & Deploy
 
-# Lints, tests, and builds on every push/PR; deploys to GitHub Pages only from main.
+# Runs on every push/PR, and every 15 minutes around the clock to pull fresh
+# scores, tables, scorers and headlines and redeploy the site.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write # lets the keep-alive step stop GitHub pausing the schedule
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a deploy halfway; superseded PR builds can be cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,14 +35,20 @@ jobs:
       - run: npm run lint
       - run: npm test
 
-      # Gives us the live URL and subpath (e.g. /football-news, or "" on a custom
-      # domain) so canonical links, the sitemap, and asset paths are correct.
+      # Live URL and subpath (e.g. /football-news, or "" on a custom domain) for
+      # canonical links, the sitemap, asset paths, and the previous-data fallback.
       - name: Configure Pages
         id: pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      - name: Fetch live data
+        run: npm run data
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
 
       - name: Build
         run: npm run build
@@ -49,6 +61,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+      # GitHub pauses scheduled workflows in repos with no activity for 60 days.
+      # Re-enabling the workflow once a day keeps the 15-minute refresh running.
+      - name: Keep schedule alive
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%H%M)" \< "0015" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy.yml/enable" || true
+          fi
 
   deploy:
     if: github.ref == 'refs/heads/main'

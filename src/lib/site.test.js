@@ -3,7 +3,8 @@ import { POSTS, getRelatedPosts, latestPosts } from '../data/posts.js'
 import { CATEGORIES, getCategory } from '../data/categories.js'
 import { CATEGORY_STYLES } from './categoryStyles.js'
 import { parseBody } from './renderBody.jsx'
-import { buildCaption, buildCarousel, firstSentence } from './instagram.js'
+import { buildCaption, buildCarousel } from './instagram.js'
+import { CAROUSEL_COPY } from '../data/carouselCopy.js'
 import { allRoutes, headTags, metaFor } from './meta.js'
 import { searchPosts } from './search.js'
 import { formatDate } from './format.js'
@@ -53,11 +54,16 @@ describe('parseBody', () => {
 })
 
 describe('Instagram carousel', () => {
-  it('extracts the first sentence and truncates long ones on a word boundary', () => {
-    expect(firstSentence('One. Two.')).toBe('One.')
-    const long = firstSentence(`${'word '.repeat(60)}end.`, 50)
-    expect(long.length).toBeLessThanOrEqual(50)
-    expect(long.endsWith('…')).toBe(true)
+  it('has hand-written slide copy for every article that fits on a slide', () => {
+    for (const p of POSTS) {
+      const copy = CAROUSEL_COPY[p.slug]
+      expect(copy, p.slug).toBeDefined()
+      for (const pt of copy) {
+        expect(pt.heading.length, `${p.slug}: ${pt.heading}`).toBeLessThanOrEqual(48)
+        expect(pt.text.length, `${p.slug}: ${pt.text}`).toBeLessThanOrEqual(150)
+      }
+    }
+    for (const slug of Object.keys(CAROUSEL_COPY)) expect(POSTS.some((p) => p.slug === slug), slug).toBe(true)
   })
 
   it('builds cover, stat, up to five points, and a CTA for every post', () => {

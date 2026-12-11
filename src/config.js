@@ -7,6 +7,11 @@ export const SITE = {
   instagramHandle: 'thefinalthird',
   // Shown on every Instagram card so screenshots always point back to you.
   cardFooter: '@thefinalthird',
+  // Byline shown on every article. Use a real name if you can — readers and Google trust named authors more.
+  author: 'The Final Third Team',
+  // Time zone used for kick-off times on Instagram posts.
+  postTimeZone: 'Europe/London',
+  postTimeZoneLabel: 'UK time',
 }
 
 // Google AdSense publisher ID, e.g. 'ca-pub-1234567890123456', and the ID of a

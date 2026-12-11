@@ -6,6 +6,68 @@ import PitchLines from '../components/PitchLines.jsx'
 import { CATEGORIES } from '../data/categories.js'
 import { latestPosts, getPostsByCategory } from '../data/posts.js'
 import { SITE } from '../config.js'
+import { Freshness, MatchList, NewsList, Panel, SampleBanner, ScorersList, StandingsTable } from '../components/live.jsx'
+import { SNAPSHOT } from '../data/live.js'
+import { latestResults, nextFixtures } from '../lib/live.js'
+import { useMounted } from '../lib/useMounted.js'
+
+const BIG = ['PL', 'PD', 'SA', 'BL1', 'FL1', 'CL', 'WC', 'EC']
+
+function LiveSection() {
+  const mounted = useMounted()
+  const timeZone = mounted ? undefined : 'UTC'
+  const results = latestResults(SNAPSHOT.matches, 6, BIG)
+  const fixtures = nextFixtures(SNAPSHOT.matches, 6, BIG)
+  const news = SNAPSHOT.news.slice(0, 6)
+  const table = SNAPSHOT.standings.PL?.groups?.[0]
+  const scorers = SNAPSHOT.scorers.PL || []
+  if (!results.length && !fixtures.length && !news.length && !table) return null
+
+  return (
+    <section className="mt-14" aria-labelledby="live-heading">
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <h2 id="live-heading" className="font-display text-2xl text-ink-900">Live from the pitch</h2>
+        <Freshness iso={SNAPSHOT.generatedAt} />
+      </div>
+      <div className="mt-3">
+        <SampleBanner />
+      </div>
+      <div className="mt-5 grid gap-6 lg:grid-cols-3">
+        {results.length > 0 && (
+          <Panel title="Latest results" to="/scores">
+            <MatchList matches={results} timeZone={timeZone} showComp />
+          </Panel>
+        )}
+        {fixtures.length > 0 && (
+          <Panel title="Up next" to="/scores">
+            <MatchList matches={fixtures} timeZone={timeZone} showComp />
+          </Panel>
+        )}
+        {news.length > 0 && (
+          <Panel title="Headlines" to="/news">
+            <div className="px-3">
+              <NewsList items={news} />
+            </div>
+          </Panel>
+        )}
+      </div>
+      {table && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <Panel title="Premier League table" to="/tables/premier-league" linkLabel="Full table">
+            <StandingsTable group={table} compact limit={10} />
+          </Panel>
+          {scorers.length > 0 && (
+            <Panel title="Golden Boot race" to="/tables/premier-league">
+              <div className="px-3">
+                <ScorersList scorers={scorers} limit={8} />
+              </div>
+            </Panel>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
 
 export default function HomePage() {
   const posts = latestPosts()
@@ -23,13 +85,19 @@ export default function HomePage() {
             Everything you need to know about football.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-pitch-100/90">
-            Leagues, the World Cup, clubs, players, transfers, and tactics — explained in plain English. No jargon, no
-            clickbait.
+            Live scores, tables, and the day&apos;s headlines — plus plain-English explainers on leagues, the World Cup,
+            clubs, players, transfers, and tactics.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              to={`/post/${featured.slug}`}
+              to="/scores"
               className="rounded-full bg-pitch-400 px-5 py-2.5 font-semibold text-pitch-950 transition hover:bg-pitch-300"
+            >
+              Live scores &amp; tables
+            </Link>
+            <Link
+              to={`/post/${featured.slug}`}
+              className="rounded-full bg-white px-5 py-2.5 font-semibold text-pitch-900 transition hover:bg-pitch-100"
             >
               Start reading
             </Link>
@@ -56,6 +124,8 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        <LiveSection />
 
         <section className="mt-14" aria-labelledby="topics-heading">
           <h2 id="topics-heading" className="font-display text-2xl text-ink-900">Explore by topic</h2>

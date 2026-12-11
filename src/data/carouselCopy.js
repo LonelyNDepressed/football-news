@@ -1,0 +1,130 @@
+// Hand-written Instagram carousel copy, one entry per article slug.
+// Each point becomes one slide: keep headings ≤ 48 chars and text ≤ 150 chars.
+
+export const CAROUSEL_COPY = {
+  'how-the-world-cup-works': [
+    { heading: 'Nations, not clubs', text: "You can't buy a better World Cup squad. Countries play with the players eligible to represent them." },
+    { heading: 'Qualifying takes years', text: 'Each continent runs its own qualifying, starting more than two years before the finals.' },
+    { heading: "South America's marathon", text: 'All ten CONMEBOL nations play each other home and away. One giant table, no shortcuts.' },
+    { heading: 'Groups, then knockouts', text: 'A short group stage, then straight knockouts. One bad night and you go home.' },
+    { heading: 'Why it hits different', text: 'A league season gives you 38 chances. The World Cup gives you around seven, every four years.' },
+  ],
+  'every-world-cup-winner': [
+    { heading: 'Brazil: 5 titles', text: '1958, 1962, 1970, 1994, 2002 — and the only nation to play at every World Cup.' },
+    { heading: 'Germany & Italy: 4 each', text: 'Germany (incl. West Germany): 1954, 1974, 1990, 2014. Italy: 1934, 1938, 1982, 2006.' },
+    { heading: 'Argentina: 3', text: '1978, 1986, and 2022 — Messi finally lifting the trophy in Qatar.' },
+    { heading: 'France, Uruguay & Spain: 2', text: 'France 1998 & 2018. Uruguay 1930 & 1950. Spain 2010 & 2026.' },
+    { heading: 'England: 1', text: 'Champions on home soil in 1966 — still their only major men’s title.' },
+  ],
+  '2026-world-cup-48-teams': [
+    { heading: '48 teams, 3 hosts', text: 'The first World Cup shared by the USA, Canada, and Mexico — and the first with 48 teams.' },
+    { heading: '104 matches', text: '12 groups of four, then a new round of 32. Up from 64 matches in the old format.' },
+    { heading: '16 host cities', text: '11 in the US, three in Mexico, two in Canada. The biggest World Cup footprint ever.' },
+    { heading: 'Spain are champions', text: 'Spain beat Argentina 1-0 after extra time. Ferran Torres scored in the 106th minute.' },
+  ],
+  'premier-league-101': [
+    { heading: 'Born in 1992', text: "England's top clubs broke away from the Football League to sell their own TV rights." },
+    { heading: '20 clubs, 38 games', text: 'Everyone plays everyone home and away. 3 points for a win, 1 for a draw. No play-offs.' },
+    { heading: 'Bottom three go down', text: 'Relegated to the Championship, with three clubs coming up to replace them.' },
+    { heading: 'The race for Europe', text: 'League position decides Champions League, Europa League, and Conference League places.' },
+    { heading: 'Why it’s the biggest', text: 'TV money is shared more evenly than in rival leagues — so almost anyone can beat anyone.' },
+  ],
+  'la-liga-serie-a-bundesliga-differences': [
+    { heading: 'La Liga: fan-owned giants', text: 'Real Madrid and Barcelona are owned by their members, who elect the club president.' },
+    { heading: 'Serie A: tactics first', text: 'From catenaccio to modern back-threes, Italy built its name on defensive organisation.' },
+    { heading: 'Bundesliga: 50+1', text: 'Members must hold a majority of voting rights. It blocks single-owner takeovers.' },
+    { heading: 'Same destination', text: 'Different models, one stage: they all feed the Champions League.' },
+  ],
+  'promotion-relegation-explained': [
+    { heading: 'No safety net', text: 'Finish bottom in Europe and you drop a division. No draft pick, no reward for losing.' },
+    { heading: 'The pyramid', text: 'Top teams in each tier go up, bottom teams go down — in theory, any club can climb to the top.' },
+    { heading: 'The financial cliff', text: 'Top-flight TV money can be many times what the second tier earns. Relegation hurts.' },
+    { heading: 'Why every game matters', text: 'Even a mid-table finale can be life or death for a club fighting to stay up.' },
+  ],
+  'champions-league-format-explained': [
+    { heading: 'Groups are gone', text: 'Since 2024–25, all 36 clubs sit in a single league table — the “Swiss model.”' },
+    { heading: '8 games, 8 opponents', text: 'Every club plays eight different teams instead of three teams twice.' },
+    { heading: 'Top 8 go straight through', text: 'Places 9–24 play a two-legged play-off. The bottom 12 are out.' },
+    { heading: 'Then it’s familiar', text: 'Two-legged knockouts from the round of 16, and a one-off final at a neutral venue.' },
+  ],
+  'greatest-champions-league-finals': [
+    { heading: 'Istanbul, 2005', text: 'Liverpool trailed AC Milan 3-0 at half-time, scored three in six minutes, and won on penalties.' },
+    { heading: 'Barcelona, 1999', text: 'Man United were 1-0 down to Bayern in stoppage time. Sheringham and Solskjær won it.' },
+    { heading: 'Real Madrid’s comebacks', text: 'Their 2014–2022 era was defined by late turnarounds against Europe’s best.' },
+    { heading: 'Guardiola’s Barcelona', text: 'The 2009 and 2011 finals are remembered for some of the best football ever played.' },
+  ],
+  'real-madrid-barcelona-el-clasico': [
+    { heading: 'More than a match', text: 'Madrid vs Catalonia — a century of political and cultural history every kick-off.' },
+    { heading: 'Owned by members', text: 'Both clubs are run by their socios, who elect the president.' },
+    { heading: 'Two philosophies', text: "Barcelona's La Masia academy vs Madrid's “Galácticos” and Champions League pedigree." },
+    { heading: 'Messi vs Ronaldo', text: 'For nearly a decade, the GOAT debate was settled twice a season in the Clásico.' },
+  ],
+  'manchester-city-dynasty': [
+    { heading: '2008: the takeover', text: 'Abu Dhabi United Group bought City and began one of football’s biggest projects.' },
+    { heading: '2016: Guardiola arrives', text: 'The appointment that turned big spending into tactical dominance.' },
+    { heading: '2023: the treble', text: 'Premier League, FA Cup, and Champions League in one season.' },
+    { heading: 'The 115 charges', text: 'In 2026 a commission found City guilty of almost all of them. City deny wrongdoing and have appealed.' },
+  ],
+  'most-decorated-clubs-world-football': [
+    { heading: 'Real Madrid', text: 'More European Cups than any other club in history.' },
+    { heading: 'Rangers', text: 'More than 50 Scottish league titles — the most of any club in any top division.' },
+    { heading: 'Al Ahly', text: 'The record winners of the CAF Champions League, Africa’s top club prize.' },
+    { heading: 'No single answer', text: 'Different eras, countries, and competitions — “most decorated” depends what you count.' },
+  ],
+  'messi-vs-ronaldo-goat-debate': [
+    { heading: "Ronaldo's case", text: 'Goals in England, Spain, Italy and beyond — plus more Champions League titles than Messi.' },
+    { heading: "Messi's case", text: 'Dribbling, vision, and creativity rarely seen — capped by the 2022 World Cup.' },
+    { heading: 'Ballon d’Or: 8 vs 5', text: 'Messi has eight, the most ever. Ronaldo has five. Together: 13 of the 15 awarded from 2008 to 2023.' },
+    { heading: 'Why it never ends', text: 'Two completely different players. No single scale can measure both.' },
+  ],
+  'pele-maradona-icons-who-defined-eras': [
+    { heading: 'Pelé: 3 World Cups', text: '1958, 1962, 1970. Still the only player to win three.' },
+    { heading: 'Maradona, 1986', text: 'The Hand of God and the Goal of the Century — in the same match against England.' },
+    { heading: 'Maradona’s Napoli', text: 'He led a club that had never won Serie A to its first two titles.' },
+    { heading: 'Johan Cruyff', text: '“Total Football” as a player, and the Barcelona philosophy that later produced Messi.' },
+  ],
+  'how-to-spot-a-breakout-star': [
+    { heading: 'Senior minutes, early', text: 'Mbappé at Monaco, Haaland at Salzburg, Bellingham at Birmingham — all trusted as teenagers.' },
+    { heading: 'Look past goals', text: 'Scouts watch xG, progressive carries, and defensive actions per 90 minutes.' },
+    { heading: 'Follow the big clubs', text: 'Young signings loaned out to development clubs are often the next big thing.' },
+    { heading: 'No guarantees', text: 'Injuries and bad fits stop plenty of “wonderkids.” Signals improve the odds, not certainty.' },
+  ],
+  'how-transfer-windows-work': [
+    { heading: 'Two windows a year', text: 'A long summer window and a short one in January in most European leagues.' },
+    { heading: 'Why windows exist', text: 'They stop squads being rebuilt mid-race and give contracts stability.' },
+    { heading: 'Missed it?', text: 'Outside the window, clubs can usually only sign free agents.' },
+    { heading: 'Deadline day', text: 'Medicals, private jets, collapsed deals. Then the door shuts until next time.' },
+  ],
+  'most-expensive-transfers-in-history': [
+    { heading: 'Neymar: €222M', text: 'Barcelona to PSG in 2017. Still the biggest fee ever paid.' },
+    { heading: 'The €100M+ club', text: 'Mbappé, Dembélé, Coutinho — and a wave of Premier League deals in 2023.' },
+    { heading: 'The free that wasn’t cheap', text: 'Mbappé joined Real Madrid in 2024 for no fee — his PSG contract had simply run out.' },
+    { heading: 'Biggest ≠ best', text: 'Record fees bet on peak years. Free transfers bet on timing. Both have built great teams.' },
+  ],
+  'transfer-jargon-decoded': [
+    { heading: 'Loan', text: 'A temporary move. “Obligation to buy” makes it permanent if conditions are met.' },
+    { heading: 'Free transfer', text: 'Contract expired, no fee. Players have had this right in the EU since the 1995 Bosman ruling.' },
+    { heading: 'Release clause', text: 'A fixed buyout price in the contract. Pay it, and the selling club can’t say no.' },
+    { heading: 'Sell-on clause', text: 'The original club takes a cut when the player is sold again.' },
+    { heading: 'Swap deal', text: 'Two clubs trade players, sometimes with cash to balance it out.' },
+  ],
+  'football-formations-explained': [
+    { heading: 'Read it from the back', text: 'Defenders, midfielders, forwards. The goalkeeper is never counted.' },
+    { heading: '4-4-2', text: 'Two banks of four and two strikers. Simple, compact, classic English football.' },
+    { heading: '4-3-3', text: 'An extra central midfielder for control of the ball. The modern default.' },
+    { heading: '3-5-2 / 3-4-3', text: 'Three centre-backs and wing-backs who defend as five and attack as three.' },
+    { heading: 'The false 9', text: 'A striker who drops deep to drag defenders out — think Messi under Guardiola.' },
+  ],
+  'offside-rule-explained-simply': [
+    { heading: 'The basic rule', text: 'Offside if you’re beyond the ball and the second-last defender when it’s played — and involved.' },
+    { heading: 'Timing is everything', text: 'It’s judged the instant the pass is played, not when you receive it.' },
+    { heading: 'Level is onside', text: 'You have to be clearly beyond the defender to be offside.' },
+    { heading: 'Where it doesn’t apply', text: 'Not from goal kicks, throw-ins, or corners — and never in your own half.' },
+  ],
+  'var-explained-why-fans-still-argue': [
+    { heading: 'Four things only', text: 'Goals, penalties, straight red cards, and mistaken identity. Nothing else.' },
+    { heading: '“Clear and obvious”', text: 'The bar for overturning a call — and far more subjective than it sounds.' },
+    { heading: 'The toenail problem', text: 'Centimetre-perfect offside lines feel precise but rarely feel fair.' },
+    { heading: 'Better or worse?', text: 'More correct calls, more stoppages, and celebrations on hold. The debate isn’t over.' },
+  ],
+}

@@ -32,25 +32,31 @@ for (const route of routes) {
 }
 write('404.html', page('/404/'))
 
+const snapshotFile = path.join(root, 'src/data/live.generated.json')
+if (fs.existsSync(snapshotFile)) write('data/live.json', fs.readFileSync(snapshotFile))
+
 const xmlEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const newest = POSTS.map((p) => p.date).sort().at(-1)
 
 const sitemapEntries = [
-  { loc: '/', lastmod: newest },
+  { loc: '/', changefreq: 'hourly' },
   { loc: '/about/' },
   { loc: '/privacy/' },
+  { loc: '/scores/', changefreq: 'hourly' },
+  { loc: '/tables/', changefreq: 'daily' },
+  { loc: '/news/', changefreq: 'hourly' },
+  ...routes.filter((r) => r.startsWith('/tables/') && r !== '/tables/').map((loc) => ({ loc, changefreq: 'daily' })),
   ...CATEGORIES.map((c) => ({
     loc: `/category/${c.slug}/`,
     lastmod: POSTS.filter((p) => p.category === c.slug).map((p) => p.date).sort().at(-1),
   })),
-  ...POSTS.map((p) => ({ loc: `/post/${p.slug}/`, lastmod: p.date })),
+  ...POSTS.map((p) => ({ loc: `/post/${p.slug}/`, lastmod: p.updated || p.date })),
 ]
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries
-  .map((e) => `  <url><loc>${xmlEsc(siteUrl + e.loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`)
+  .map((e) => `  <url><loc>${xmlEsc(siteUrl + e.loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}${e.changefreq ? `<changefreq>${e.changefreq}</changefreq>` : ''}</url>`)
   .join('\n')}
 </urlset>
 `,

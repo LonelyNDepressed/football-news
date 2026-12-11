@@ -6,6 +6,8 @@
   "description": "The Final Third — a football blog covering leagues, the World Cup, clubs, players, transfers, and tactics, with built-in Instagram-ready content cards.",
   "scripts": {
     "dev": "vite",
+    "data": "node scripts/fetch-data.js",
+    "data:sample": "node scripts/fetch-data.js --sample",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
     "test": "vitest run",
@@ -26,6 +28,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.26",
+    "fast-xml-parser": "^4.5.7",
     "globals": "^15.15.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",

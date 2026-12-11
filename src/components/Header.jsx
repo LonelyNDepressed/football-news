@@ -5,6 +5,19 @@ import { SITE } from '../config.js'
 import { LogoMark } from './Logo.jsx'
 import { InstagramIcon, SearchIcon } from './Icons.jsx'
 
+const LIVE_LINKS = [
+  { to: '/scores', label: 'Scores' },
+  { to: '/tables', label: 'Tables' },
+  { to: '/news', label: 'News' },
+]
+
+function navClass(strong) {
+  return ({ isActive }) =>
+    `block rounded-full px-3 py-1.5 transition ${strong ? 'font-bold' : 'font-medium'} ${
+      isActive ? 'bg-pitch-500 text-white' : 'text-pitch-100 hover:bg-pitch-900'
+    }`
+}
+
 export default function Header() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
@@ -55,23 +68,26 @@ export default function Header() {
         </a>
       </div>
 
-      <nav aria-label="Categories" className="border-t border-pitch-900/80">
-        <ul className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 py-1.5 text-sm [scrollbar-width:none]">
+      <nav aria-label="Sections" className="relative border-t border-pitch-900/80">
+        <ul className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-3 py-1.5 pr-10 text-sm [scrollbar-width:none]">
+          {LIVE_LINKS.map((l) => (
+            <li key={l.to} className="shrink-0">
+              <NavLink to={l.to} className={navClass(true)}>
+                {l.label}
+              </NavLink>
+            </li>
+          ))}
+          <li aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-pitch-800" />
           {CATEGORIES.map((c) => (
             <li key={c.slug} className="shrink-0">
-              <NavLink
-                to={`/category/${c.slug}`}
-                className={({ isActive }) =>
-                  `block rounded-full px-3 py-1.5 font-medium transition ${
-                    isActive ? 'bg-pitch-500 text-white' : 'text-pitch-100 hover:bg-pitch-900'
-                  }`
-                }
-              >
+              <NavLink to={`/category/${c.slug}`} className={navClass(false)}>
                 {c.name}
               </NavLink>
             </li>
           ))}
         </ul>
+        {/* Fade hints that the row scrolls sideways on small screens. */}
+        <span className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-pitch-950 lg:hidden" />
       </nav>
     </header>
   )

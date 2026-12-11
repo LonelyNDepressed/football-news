@@ -34,11 +34,12 @@ Club football runs on a 38-game domestic season plus continental competition —
     title: 'Every World Cup Winner Since 1930: A Complete History',
     category: 'world-cup',
     date: '2026-01-21',
+    updated: '2026-12-11',
     readTime: '7 min read',
     excerpt:
-      'From Uruguay hosting and winning the inaugural tournament to Argentina\'s 2022 triumph in Qatar — the full list, and the eras behind it.',
+      "From Uruguay hosting and winning the inaugural tournament to Spain's 2026 triumph in New Jersey — the full list, and the eras behind it.",
     card: { kicker: 'World Cup', stat: '5', label: 'World Cups won by Brazil — more than any other nation' },
-    body: `The World Cup has been played since 1930, pausing only for the Second World War (1942 and 1946 were skipped). Here is every champion from the first tournament through 2022, the last edition of the 32-team era.
+    body: `The World Cup has been played since 1930, pausing only for the Second World War (1942 and 1946 were skipped). Here is every champion, from the first tournament in 1930 to the first 48-team edition in 2026.
 
 ## The full winners list
 
@@ -64,10 +65,11 @@ Club football runs on a 38-game domestic season plus continental competition —
 - 2014 Germany
 - 2018 France
 - 2022 Argentina
+- 2026 Spain
 
 ## The most successful nations
 
-Brazil leads all nations with five titles, and is the only country to have played at every single World Cup. Germany (including the West Germany era) and Italy follow with four each, Argentina has three, France and Uruguay have two apiece, and England and Spain have one each.
+Brazil leads all nations with five titles, and is the only country to have played at every single World Cup. Germany (including the West Germany era) and Italy follow with four each, Argentina has three, France, Uruguay, and Spain have two apiece, and England has one.
 
 ## A tournament that keeps evolving
 
@@ -78,9 +80,10 @@ The field has grown steadily — from 13 teams in 1930 to 32 for the 1998–2022
     title: "Inside Football's First 48-Team World Cup",
     category: 'world-cup',
     date: '2026-02-18',
+    updated: '2026-12-11',
     readTime: '5 min read',
     excerpt:
-      'The 2026 tournament rewrote the World Cup rulebook: three host nations, 48 teams, and a group format built for the modern game.',
+      'Three host nations, 48 teams, 104 matches, and Spain crowned champions — how the 2026 tournament rewrote the World Cup rulebook.',
     card: { kicker: 'World Cup', stat: '48', label: 'teams in the newly expanded tournament' },
     body: `The 2026 World Cup marked the biggest structural shift in the tournament's history: a jump from 32 teams to 48, co-hosted across three nations — the United States, Canada, and Mexico — for the first time ever.
 
@@ -92,13 +95,17 @@ FIFA's case for expansion was about access. More confederations get more guarant
 
 - 48 teams were split into 12 groups of four.
 - The top two in each group advanced automatically, joined by the eight best third-placed teams — producing a round of 32 before the more familiar knockout rounds resume.
-- Matches were spread across three countries and dozens of host cities, by far the largest geographic footprint a World Cup has ever had.
+- Matches were spread across 16 host cities in three countries — 11 in the US, three in Mexico, and two in Canada — by far the largest footprint a World Cup has ever had.
 
 ## Three hosts, one tournament
 
 Co-hosting across the US, Canada, and Mexico wasn't just a logistics choice — it reflected how big the tournament has become. No single country's stadium and transport infrastructure could realistically support 104 matches (up from 64) on this scale. It also meant fans experienced three very different football cultures in one World Cup: Mexico's century-old, deeply embedded football tradition sitting alongside two nations where soccer is still growing its share of the sporting conversation.
 
-Whatever happened on the pitch, the 48-team era is now football's new normal — and every World Cup from here on will be built on the format 2026 introduced.`,
+## How it ended
+
+Spain won the tournament, beating Argentina 1-0 after extra time in the final at MetLife Stadium in New Jersey on July 19, 2026. Ferran Torres scored the only goal in the 106th minute, giving Spain their second world title after 2010 — and denying Lionel Messi's Argentina back-to-back crowns.
+
+The 48-team era is now football's new normal, and every World Cup from here on will be built on the format 2026 introduced.`,
   },
   {
     slug: 'premier-league-101',
@@ -265,6 +272,7 @@ Both clubs are consistently among the most decorated in world football, with doz
     title: 'How Manchester City Built a Dynasty',
     category: 'clubs',
     date: '2026-04-30',
+    updated: '2026-12-11',
     readTime: '6 min read',
     excerpt:
       "From a mid-table Manchester club to a treble-winning superpower — the infrastructure, ownership, and coaching decisions behind City's rise.",
@@ -279,9 +287,11 @@ Heavy transfer spending got City into the conversation early, but the clubs that
 
 In the 2022–23 season, City won the Premier League, FA Cup, and Champions League in the same campaign — the treble English football had chased since Manchester United achieved it in 1999. It was the clearest possible proof that the project built since 2008 had matured into genuine sustained dominance, not just spending power.
 
-## The contested part of the story
+## The 115 charges
 
-City's rise hasn't been without controversy: the club has faced charges from the Premier League over alleged breaches of financial rules, allegations City has firmly denied and continues to contest. Whatever that process ultimately concludes, it's become a permanent part of how City's era is discussed — a reminder that in modern football, financial regulation and footballing success are now argued over almost as fiercely as results on the pitch.`,
+City's rise has always come with a question mark. In 2023 the Premier League charged the club with 115 breaches of its financial rules, covering nine seasons. In September 2026, an independent commission found City guilty of almost all of them. The club denies wrongdoing and has lodged an appeal, and sanctions are being decided at a separate hearing — with reported possibilities ranging up to heavy points deductions.
+
+However that ends, it is now a permanent part of how City's era is remembered: in modern football, financial regulation and footballing success are argued over almost as fiercely as results on the pitch.`,
   },
   {
     slug: 'most-decorated-clubs-world-football',
@@ -315,6 +325,7 @@ Comparing a Scottish top-flight record, a European continental record, and an Af
     title: 'The GOAT Debate: Messi vs Ronaldo, By the Numbers',
     category: 'players',
     date: '2026-01-29',
+    updated: '2026-12-11',
     readTime: '7 min read',
     excerpt:
       "It's the argument that never ends because both sides are right. Here's what the numbers actually say about football's defining rivalry.",
@@ -327,11 +338,11 @@ Ronaldo's case rests on longevity, physical excellence, and a complete game acro
 
 ## Where Messi has the edge
 
-Messi's case rests on an almost unmatched combination of dribbling, vision, and chance creation sustained at one club, Barcelona, for the majority of his prime — and, crucially, the one trophy that eluded him for most of his career: the World Cup, which he finally won with Argentina in 2022, silencing the one real gap left in his résumé.
+Messi's case rests on an almost unmatched combination of dribbling, vision, and chance creation sustained at one club, Barcelona, for the majority of his prime — and, crucially, the one trophy that eluded him for most of his career: the World Cup, which he finally won with Argentina in 2022, silencing the one real gap left in his résumé. He even led Argentina back to the 2026 final, where they lost 1-0 to Spain after extra time.
 
 ## The individual honors
 
-As of early 2026, Messi holds more Ballon d'Or awards than any player in history, with Ronaldo not far behind — between the two of them, they have claimed the majority of the awards given out since the mid-2000s, effectively locking every other elite player of their generation out of the conversation for over a decade.
+Messi has won the Ballon d'Or eight times — more than any player in history — and Ronaldo five. Between them, they claimed 13 of the 15 awards handed out from 2008 to 2023 (none was given in 2020), effectively locking every other elite player of their generation out of the conversation for over a decade.
 
 ## Why it will never be settled
 
@@ -423,15 +434,16 @@ The final day of the summer window has become its own media event — "Deadline 
     title: 'The Most Expensive Transfers in Football History',
     category: 'transfers',
     date: '2026-06-23',
+    updated: '2026-12-11',
     readTime: '6 min read',
     excerpt:
       "Why Neymar's 2017 move to PSG is still the benchmark everyone measures against — and why the record-breaking fee doesn't always mean the better transfer.",
-    card: { kicker: 'Transfers', stat: '€222M', label: "Neymar's PSG fee — still the record, as of early 2026" },
+    card: { kicker: 'Transfers', stat: '€222M', label: "Neymar's PSG fee — still the world record" },
     body: `Transfer fees capture headlines because they're one of the few numbers in football that translate instantly, in any language, to "this is a very big deal."
 
 ## The record that has stood for years
 
-Neymar's 2017 move from Barcelona to Paris Saint-Germain, reported at roughly €222 million, remains, as of early 2026, the largest transfer fee ever paid for a player — a number no subsequent deal has matched, despite continued inflation in the market overall. That it has held for this long is almost as notable as the fee itself.
+Neymar's 2017 move from Barcelona to Paris Saint-Germain, reported at roughly €222 million, remains, as of late 2026, the largest transfer fee ever paid for a player — a number no subsequent deal has matched, despite continued inflation in the market overall. That it has held for this long is almost as notable as the fee itself.
 
 ## Other landmark fees
 

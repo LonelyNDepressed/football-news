@@ -1,6 +1,10 @@
 # The Final Third — Football, explained
 
-A football blog built to earn money and to feed an Instagram account. It has 20 plain-English explainers on leagues, the World Cup, the Champions League, clubs, players, transfers, and tactics. Every article also turns into a ready-to-post Instagram carousel with one click.
+A football site built to earn money and to feed an Instagram account, running around the clock:
+
+- **Live scores, fixtures, league tables, top scorers, and a news wire.** They refresh automatically every 15 minutes, all day, every day.
+- **20 plain-English explainers** on leagues, the World Cup, the Champions League, clubs, players, transfers, and tactics. Facts were checked in December 2026.
+- **Ready-to-post Instagram content every day.** The Studio builds results, fixtures, table, and top-scorer carousels from the live data, plus a carousel for every article.
 
 Built with **Vite + React + Tailwind**. At build time every page is turned into its own static HTML file, so Google indexes each article properly and links shared on social apps show a real preview. It deploys free to GitHub Pages.
 
@@ -10,7 +14,8 @@ Built with **Vite + React + Tailwind**. At build time every page is turned into 
 | --- | --- |
 | **20 evergreen explainers** across 7 topics | Evergreen content ("how does offside work?") keeps getting Google traffic for years, unlike match reports that are stale in a day. |
 | **Static HTML per page** + `sitemap.xml`, `rss.xml`, `robots.txt`, Article structured data, Open Graph images | Search engines and social previews see the full article, title, and description. |
-| **Instagram Studio** (`/studio`) | Turns any article into a 5–8 slide 1080×1080 carousel plus a caption with hashtags. Download the PNGs, paste the caption, post. |
+| **Live scores** (`/scores`), **tables** (`/tables`, one page per league), **news** (`/news`) | Gives people a reason to come back every day, and covers the most-searched football pages ("Premier League table"). |
+| **Instagram Studio** (`/studio`) | **Daily posts:** results, fixtures, league tables, and top scorers built from live data. **Article carousels:** 5–8 slides for every explainer. All slides are 1080×1080 PNGs with a caption and hashtags. |
 | **Ad slots** (homepage, mid-article, sidebar) | Turn on Google AdSense by pasting two IDs into `src/config.js`. |
 | **Topic-matched affiliate box** | Kits, boots, books, streaming. Paste your affiliate links into `src/config.js`. |
 | **Newsletter / Instagram call to action** | Links to Instagram until you plug in a newsletter provider. |
@@ -26,11 +31,42 @@ npm run lint
 npm run build    # production build into dist/ (prerenders every page)
 ```
 
+## Turn on live data (5 minutes, free)
+
+Until you do this, the score and table pages show "on their way" messages. The news wire works without a key.
+
+1. Register at **football-data.org** (free). They email you an API key.
+2. In GitHub, open the repo → **Settings → Secrets and variables → Actions → New repository secret**.
+   Name: `FOOTBALL_DATA_TOKEN`. Value: your key.
+3. Go to **Actions → Build & Deploy → Run workflow**. From then on it runs by itself every 15 minutes.
+
+After each run, the workflow's summary page shows what was fetched (matches, tables, scorers, headlines) and flags anything that failed. If a source fails, the site keeps showing the last good data instead of going blank.
+
+**What the free tier covers:** 12 competitions (Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Brasileirão, Champions League, World Cup, Euros), at 10 requests per minute. Scores on the free tier can lag behind real time, and the site refreshes every 15 minutes, so this is "latest scores", not a second-by-second live ticker. **Read football-data.org's terms when you sign up and confirm they allow use on an ad-supported site.** If they don't, or you want real-time scores, their paid plans or API-Football are the upgrade path. Only `scripts/fetch-data.js` would need to change.
+
+**News headlines** come from the BBC Sport, Guardian, Sky Sports, and ESPN RSS feeds (`src/data/newsSources.js`). The site shows only the headline, source, and time, and links out to the publisher, like Google News does. Each publisher sets its own feed terms. If one asks you to stop, remove it from that file.
+
+**Previewing locally:** `npm run data:sample` writes fictional sample data, clearly marked with a yellow "Sample data" banner, so you can see the live pages without a key. `FOOTBALL_DATA_TOKEN=yourkey npm run data` fetches the real thing.
+
+## Daily Instagram routine (about 10 minutes)
+
+Open `/studio` on the live site:
+
+| When | Post |
+| --- | --- |
+| Morning | **Upcoming fixtures** (kick-offs in UK time, set in `src/config.js`) |
+| Evening / after matches | **Latest results** |
+| After each matchday | **League table** for the league your audience cares about most |
+| Midweek | **Top scorers**, or an **article carousel** |
+
+Download all slides, copy the caption, post as one carousel. Check any surprising score against an official source before posting.
+
 ## Make it yours: `src/config.js`
 
 Everything you need to change is in one file:
 
 - `SITE.name`, `SITE.instagramHandle`, `SITE.cardFooter`: **check that the Instagram handle is free first**, then put your real handle here. It is printed on every carousel slide.
+- `SITE.author`: the byline on every article. A real name builds more trust with readers and Google.
 - `ADSENSE_CLIENT`, `ADSENSE_SLOT`: your AdSense IDs (see below). While empty, ad slots are hidden in production.
 - `NEWSLETTER_ACTION`: form URL from Beehiiv, ConvertKit, Mailchimp, Buttondown, etc.
 - `AFFILIATE_LINKS`: your tracked links. Any entry left empty is hidden.
@@ -64,14 +100,20 @@ Rules to stay within: always disclose affiliate links and sponsorships (the site
 src/
   config.js                 # site name, Instagram handle, AdSense, affiliates, newsletter
   data/posts.js             # all articles
+  data/carouselCopy.js      # hand-written Instagram slide copy for each article
   data/categories.js        # the 7 topics
-  pages/                    # Home, Category, Post, Studio, Search, About, Privacy, 404
+  data/competitions.js      # leagues tracked by the live data feed
+  data/newsSources.js       # RSS feeds for the news wire
+  data/live.js              # loads the live-data snapshot (src/data/live.generated.json)
+  lib/dataPosts.js          # live data → daily Instagram carousels + captions
+  pages/                    # Home, Scores, Tables, News, Category, Post, Studio, Search, About, Privacy, 404
   components/               # Header, Footer, PostCard, InstagramSlide, AdSlot, AffiliateBox, ...
   lib/instagram.js          # article → carousel slides + caption
   lib/meta.js               # per-page titles, descriptions, structured data, route list
   entry-client.jsx          # browser entry (hydrates the prerendered HTML)
   entry-server.jsx          # used at build time to render each page to HTML
-scripts/prerender.js        # writes every page + 404, sitemap, RSS, robots.txt
+scripts/fetch-data.js       # pulls scores/tables/scorers/news into the snapshot (runs every 15 min in CI)
+scripts/prerender.js        # writes every page + 404, sitemap, RSS, robots.txt, data/live.json
 ```
 
 Independent fan publication — not affiliated with FIFA, UEFA, or any league or club.
