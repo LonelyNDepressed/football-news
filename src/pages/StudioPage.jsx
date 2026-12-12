@@ -32,6 +32,11 @@ export default function StudioPage() {
         Fresh posts every day from live data, plus a carousel for every article. Download the 1080×1080 slides, copy
         the caption, and post.
       </p>
+      {import.meta.env.VITE_PREVIEW && (
+        <p className="mt-4 rounded-xl bg-sky-50 px-4 py-2 text-sm text-sky-900 ring-1 ring-sky-200">
+          This is a preview: the PNG download buttons only work on the live site.
+        </p>
+      )}
       {mounted ? <Studio /> : <p className="mt-8 text-ink-400">Loading studio…</p>}
     </div>
   )

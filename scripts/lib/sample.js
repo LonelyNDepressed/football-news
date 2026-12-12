@@ -99,7 +99,7 @@ export function sampleSnapshot(now) {
   snap.news = Array.from({ length: 12 }, (_, n) => ({
     title: `Sample headline ${n + 1}: this is where real football news from the feeds appears`,
     link: 'https://example.com/',
-    source: ['BBC Sport', 'The Guardian', 'Sky Sports', 'ESPN'][n % 4],
+    source: ['Example Source A', 'Example Source B', 'Example Source C'][n % 3],
     published: new Date(now.getTime() - n * 47 * 60000).toISOString(),
   }))
   return snap
