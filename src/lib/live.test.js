@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { groupByDay, latestResults, nextFixtures, relativeTime, seasonLabel, statusLabel } from './live.js'
 import { buildDailyPost, compsWith } from './dataPosts.js'
-import { sampleSnapshot } from '../../scripts/lib/sample.js'
+import { sampleData } from '../../scripts/lib/sample.js'
 
 const m = (id, comp, utcDate, status, score = [null, null], winner = null) => ({
   id,
@@ -54,7 +54,7 @@ describe('live helpers', () => {
 })
 
 describe('daily Instagram posts', () => {
-  const snap = sampleSnapshot(new Date('2026-12-11T12:00:00Z'))
+  const snap = sampleData(new Date('2026-12-11T12:00:00Z')).snapshot
 
   it('builds results, fixtures, table, and scorer carousels from a snapshot', () => {
     for (const type of ['results', 'fixtures']) {

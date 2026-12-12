@@ -4,11 +4,14 @@ import { CATEGORIES } from '../data/categories.js'
 import { SITE } from '../config.js'
 import { LogoMark } from './Logo.jsx'
 import { InstagramIcon, SearchIcon } from './Icons.jsx'
+import { TeamBadge } from './team.jsx'
+import { useFavouriteTeam } from '../lib/teams.js'
 
 const LIVE_LINKS = [
   { to: '/scores', label: 'Scores' },
   { to: '/tables', label: 'Tables' },
   { to: '/news', label: 'News' },
+  { to: '/teams', label: 'Teams' },
 ]
 
 function navClass(strong) {
@@ -21,6 +24,7 @@ function navClass(strong) {
 export default function Header() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
+  const { team: myTeam } = useFavouriteTeam()
 
   function onSearch(e) {
     e.preventDefault()
@@ -56,6 +60,17 @@ export default function Header() {
         >
           <SearchIcon className="h-5 w-5" />
         </Link>
+
+        {myTeam && (
+          <Link
+            to={`/teams/${myTeam.slug}`}
+            className="flex shrink-0 items-center gap-1.5 rounded-full bg-pitch-900 py-1 pl-1 pr-3 text-sm font-semibold text-white ring-1 ring-pitch-700 hover:bg-pitch-800"
+            title="Your team"
+          >
+            <TeamBadge team={myTeam} size="sm" />
+            <span className="hidden max-w-[8rem] truncate sm:inline">{myTeam.short}</span>
+          </Link>
+        )}
 
         <a
           href={`https://instagram.com/${SITE.instagramHandle}`}

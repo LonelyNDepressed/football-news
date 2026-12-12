@@ -14,6 +14,8 @@ import ScoresPage from './pages/ScoresPage.jsx'
 import TablesPage from './pages/TablesPage.jsx'
 import TablePage from './pages/TablePage.jsx'
 import NewsPage from './pages/NewsPage.jsx'
+import TeamsPage from './pages/TeamsPage.jsx'
+import TeamPage from './pages/TeamPage.jsx'
 import { metaFor } from './lib/meta.js'
 import { loadAdSense } from './lib/adsense.js'
 
@@ -47,6 +49,8 @@ export default function App() {
           <Route path="/tables" element={<TablesPage />} />
           <Route path="/tables/:slug" element={<TablePage />} />
           <Route path="/news" element={<NewsPage />} />
+          <Route path="/teams" element={<TeamsPage />} />
+          <Route path="/teams/:slug" element={<TeamPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

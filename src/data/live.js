@@ -11,6 +11,7 @@ const EMPTY = {
   standings: {},
   scorers: {},
   news: [],
+  teams: [],
 }
 
-export const SNAPSHOT = files['./live.generated.json'] || EMPTY
+export const SNAPSHOT = { ...EMPTY, ...files['./live.generated.json'] }

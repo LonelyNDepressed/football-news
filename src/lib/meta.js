@@ -19,6 +19,8 @@ export function allRoutes() {
     '/scores/',
     '/tables/',
     '/news/',
+    '/teams/',
+    ...SNAPSHOT.teams.map((t) => `/teams/${t.slug}/`),
     ...COMPETITIONS.filter((c) => c.table).map((c) => `/tables/${c.slug}/`),
     ...CATEGORIES.map((c) => `/category/${c.slug}/`),
     ...POSTS.map((p) => `/post/${p.slug}/`),
@@ -73,6 +75,23 @@ export function metaFor(pathname) {
       return {
         title: `${comp.name} Table ${season} — Standings & Top Scorers | ${SITE.name}`.replace('  ', ' '),
         description: `The latest ${comp.name} table${season ? ` for ${season}` : ''}, plus top scorers, recent results, and upcoming fixtures.`,
+        type: 'website',
+      }
+    }
+  }
+  if (path === '/teams') {
+    return {
+      title: `Football Team News — Follow Your Club | ${SITE.name}`,
+      description: `Pick your team for its own news hub: transfers, manager news, injuries, fixtures, results, and squad for ${SNAPSHOT.teams.length || 'hundreds of'} clubs and national teams.`,
+      type: 'website',
+    }
+  }
+  if (section === 'teams') {
+    const team = SNAPSHOT.teams.find((t) => t.slug === slug)
+    if (team) {
+      return {
+        title: `${team.short} News, Transfers & Fixtures | ${SITE.name}`,
+        description: `The latest ${team.short} news — transfers, ${team.national ? 'head coach' : 'manager'} updates, and injuries — plus fixtures, results, league position, and squad.`,
         type: 'website',
       }
     }

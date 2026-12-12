@@ -4,6 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { loadTeamCaches, teamPageData } from './lib/teamPages.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -14,10 +15,24 @@ const server = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server
 const { render, allRoutes, headTags, POSTS, CATEGORIES, SITE } = server
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
-function page(route) {
+const snapshotFile = path.join(root, 'src/data/live.generated.json')
+const snapshot = fs.existsSync(snapshotFile) ? JSON.parse(fs.readFileSync(snapshotFile, 'utf8')) : null
+const caches = loadTeamCaches(root)
+const teamData = teamPageData(caches, snapshot?.matches)
+
+function page(route, pageData) {
+  const embed = pageData
+    ? `<script type="application/json" id="page-data">${JSON.stringify(pageData).replace(/</g, '\\u003c')}</script>\n  </body>`
+    : '</body>'
   return template
     .replace('<!--app-head-->', headTags(route, siteUrl))
-    .replace('<!--app-html-->', render(route))
+    .replace('<!--app-html-->', render(route, pageData))
+    .replace('</body>', embed)
+}
+
+function teamRouteData(route) {
+  const slug = route.match(/^\/teams\/([^/]+)\/$/)?.[1]
+  return slug && teamData[slug] ? { key: `team:${slug}`, data: teamData[slug] } : undefined
 }
 
 function write(file, contents) {
@@ -28,12 +43,15 @@ function write(file, contents) {
 
 const routes = allRoutes()
 for (const route of routes) {
-  write(path.join(route, 'index.html'), page(route))
+  write(path.join(route, 'index.html'), page(route, teamRouteData(route)))
 }
+for (const [slug, data] of Object.entries(teamData)) write(`data/teams/${slug}.json`, JSON.stringify(data))
 write('404.html', page('/404/'))
 
-const snapshotFile = path.join(root, 'src/data/live.generated.json')
-if (fs.existsSync(snapshotFile)) write('data/live.json', fs.readFileSync(snapshotFile))
+// Published so the next data run can fall back to it if a source fails.
+if (snapshot) write('data/live.json', JSON.stringify(snapshot))
+if (caches.teamsCache) write('data/teams-cache.json', JSON.stringify(caches.teamsCache))
+if (caches.teamNews) write('data/team-news.json', JSON.stringify(caches.teamNews))
 
 const xmlEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -44,6 +62,8 @@ const sitemapEntries = [
   { loc: '/scores/', changefreq: 'hourly' },
   { loc: '/tables/', changefreq: 'daily' },
   { loc: '/news/', changefreq: 'hourly' },
+  { loc: '/teams/', changefreq: 'daily' },
+  ...routes.filter((r) => r.startsWith('/teams/') && r !== '/teams/').map((loc) => ({ loc, changefreq: 'hourly' })),
   ...routes.filter((r) => r.startsWith('/tables/') && r !== '/tables/').map((loc) => ({ loc, changefreq: 'daily' })),
   ...CATEGORIES.map((c) => ({
     loc: `/category/${c.slug}/`,

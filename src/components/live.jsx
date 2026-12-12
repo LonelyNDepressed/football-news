@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SNAPSHOT } from '../data/live.js'
 import { getCompetition } from '../data/competitions.js'
-import { formatTime, hasScore, isLive, relativeTime, statusLabel } from '../lib/live.js'
+import { formatShortDay, formatTime, hasScore, isLive, relativeTime, statusLabel } from '../lib/live.js'
 import { useMounted } from '../lib/useMounted.js'
 
 export function SampleBanner() {
@@ -34,15 +34,20 @@ export function EmptyState({ title, children }) {
   )
 }
 
-export function MatchRow({ match, timeZone, showComp = false }) {
+export function MatchRow({ match, timeZone, showComp = false, showDate = false }) {
   const label = statusLabel(match)
   const live = isLive(match)
   const homeWon = match.winner === 'HOME_TEAM'
   const awayWon = match.winner === 'AWAY_TEAM'
   return (
-    <li className="grid grid-cols-[3.25rem_1fr_auto_1fr] items-center gap-2 px-3 py-2.5 text-sm sm:px-4">
+    <li
+      className={`grid items-center gap-2 px-3 py-2.5 text-sm sm:px-4 ${
+        showDate ? 'grid-cols-[4.25rem_1fr_auto_1fr]' : 'grid-cols-[3.25rem_1fr_auto_1fr]'
+      }`}
+    >
       <span className={`text-xs font-bold ${live ? 'text-rose-600' : 'text-ink-400'}`}>
         {live && <span className="mr-1 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-rose-600 align-middle" />}
+        {showDate && <span className="block font-semibold text-ink-500">{formatShortDay(match.utcDate, timeZone)}</span>}
         {label || formatTime(match.utcDate, timeZone)}
       </span>
       <span className={`truncate text-right ${homeWon ? 'font-bold text-ink-900' : 'text-ink-700'}`}>
@@ -63,11 +68,11 @@ export function MatchRow({ match, timeZone, showComp = false }) {
   )
 }
 
-export function MatchList({ matches, timeZone, showComp }) {
+export function MatchList({ matches, timeZone, showComp, showDate }) {
   return (
     <ul className="divide-y divide-ink-100">
       {matches.map((m) => (
-        <MatchRow key={m.id} match={m} timeZone={timeZone} showComp={showComp} />
+        <MatchRow key={m.id} match={m} timeZone={timeZone} showComp={showComp} showDate={showDate} />
       ))}
     </ul>
   )
@@ -75,7 +80,7 @@ export function MatchList({ matches, timeZone, showComp }) {
 
 const FORM_STYLE = { W: 'bg-pitch-500', D: 'bg-ink-300', L: 'bg-rose-500' }
 
-export function StandingsTable({ group, compact = false, limit }) {
+export function StandingsTable({ group, compact = false, limit, highlightId }) {
   const rows = limit ? group.rows.slice(0, limit) : group.rows
   const cell = 'px-1.5 py-2 text-center tabular-nums'
   return (
@@ -102,7 +107,10 @@ export function StandingsTable({ group, compact = false, limit }) {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.team.full} className="border-b border-ink-50 last:border-0">
+            <tr
+              key={r.team.full}
+              className={`border-b border-ink-50 last:border-0 ${highlightId != null && r.team.id === highlightId ? 'bg-pitch-50 font-semibold' : ''}`}
+            >
               <td className="px-2 py-2 text-ink-400 tabular-nums">{r.pos}</td>
               <td className="max-w-[10rem] truncate py-2 font-medium text-ink-900 sm:max-w-none">{r.team.name}</td>
               <td className={cell}>{r.played}</td>

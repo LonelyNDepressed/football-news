@@ -10,3 +10,4 @@ yarn-debug.log*
 yarn-error.log*
 .vite
 src/data/live.generated.json
+.cache

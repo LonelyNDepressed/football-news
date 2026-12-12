@@ -3,7 +3,7 @@
 import { XMLParser } from 'fast-xml-parser'
 
 export function trimTeam(t) {
-  return { name: t?.shortName || t?.name || 'TBC', full: t?.name || 'TBC', tla: t?.tla || '' }
+  return { id: t?.id ?? null, name: t?.shortName || t?.name || 'TBC', full: t?.name || 'TBC', tla: t?.tla || '' }
 }
 
 export function trimMatch(m) {
@@ -108,11 +108,14 @@ function asArray(v) {
 // Supports RSS 2.0 and Atom. Returns headline-only items.
 export function parseFeed(xml, source) {
   const doc = parser.parse(xml)
-  const rssItems = asArray(doc?.rss?.channel?.item).map((i) => ({
-    title: text(i.title),
-    link: text(i.link),
-    published: text(i.pubDate || i['dc:date']),
-  }))
+  const rssItems = asArray(doc?.rss?.channel?.item).map((i) => {
+    // Aggregators like Google News name the original publisher in <source>
+    // and repeat it at the end of the title ("Headline - Publisher").
+    const publisher = text(i.source)
+    let title = text(i.title)
+    if (publisher && title.endsWith(` - ${publisher}`)) title = title.slice(0, -(publisher.length + 3))
+    return { title, link: text(i.link), published: text(i.pubDate || i['dc:date']), publisher }
+  })
   const atomItems = asArray(doc?.feed?.entry).map((e) => {
     const links = asArray(e.link)
     const alt = links.find((l) => !l.rel || l.rel === 'alternate') || links[0]
@@ -121,7 +124,12 @@ export function parseFeed(xml, source) {
   return [...rssItems, ...atomItems]
     .map((i) => {
       const t = Date.parse(i.published)
-      return { title: i.title, link: i.link, source, published: Number.isNaN(t) ? null : new Date(t).toISOString() }
+      return {
+        title: i.title,
+        link: i.link,
+        source: i.publisher || source,
+        published: Number.isNaN(t) ? null : new Date(t).toISOString(),
+      }
     })
     .filter((i) => i.title && /^https?:\/\//.test(i.link) && i.published)
 }
@@ -151,5 +159,6 @@ export function emptySnapshot() {
     standings: {},
     scorers: {},
     news: [],
+    teams: [],
   }
 }

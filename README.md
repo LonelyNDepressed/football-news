@@ -48,6 +48,19 @@ After each run, the workflow's summary page shows what was fetched (matches, tab
 
 **Previewing locally:** `npm run data:sample` writes fictional sample data, clearly marked with a yellow "Sample data" banner, so you can see the live pages without a key. `FOOTBALL_DATA_TOKEN=yourkey npm run data` fetches the real thing.
 
+## Team hubs (`/teams`)
+
+Every club and national team in the tracked competitions gets its own hub at `/teams/<team>/`, about 260–280 teams once real data is flowing:
+
+- **News, sorted into Transfers, Manager, Injuries, Matches and Other.** Headlines come from a Google News search for each team plus any main-feed headlines that mention it. They only show the headline, publisher and time, and link out.
+- **Fixtures and results** for the whole season, **league position** (with the team highlighted), **form**, **next match**, **manager**, and **squad** grouped by position.
+- **Club colours** theme each hub, parsed from football-data.org's club colours.
+- **Follow a team:** it gets pinned in the header and on the homepage. It's stored in the visitor's own browser, with no account needed.
+
+Team lists, managers, squads and full-season fixtures refresh once a day. Team news rotates through 40 teams per 15-minute run (`TEAM_NEWS_PER_RUN`), so every team's news is refreshed every couple of hours, and headlines that mention a team in the main feeds are added on every run. To cover more teams, add competitions to `src/data/competitions.js`. Some leagues need a paid football-data.org plan.
+
+Google News search feeds are free, but check Google's terms for use on a commercial site. If you need to, swap `TEAM_NEWS_URL` in `scripts/fetch-data.js` for another news API that can search by team.
+
 ## Daily Instagram routine (about 10 minutes)
 
 Open `/studio` on the live site:
@@ -106,13 +119,14 @@ src/
   data/newsSources.js       # RSS feeds for the news wire
   data/live.js              # loads the live-data snapshot (src/data/live.generated.json)
   lib/dataPosts.js          # live data → daily Instagram carousels + captions
-  pages/                    # Home, Scores, Tables, News, Category, Post, Studio, Search, About, Privacy, 404
+  pages/                    # Home, Scores, Tables, News, Teams, Team hub, Category, Post, Studio, Search, About, Privacy, 404
   components/               # Header, Footer, PostCard, InstagramSlide, AdSlot, AffiliateBox, ...
   lib/instagram.js          # article → carousel slides + caption
   lib/meta.js               # per-page titles, descriptions, structured data, route list
   entry-client.jsx          # browser entry (hydrates the prerendered HTML)
   entry-server.jsx          # used at build time to render each page to HTML
 scripts/fetch-data.js       # pulls scores/tables/scorers/news into the snapshot (runs every 15 min in CI)
+scripts/lib/teams.js        # team list, club colours, news search terms, headline tagging + classification
 scripts/prerender.js        # writes every page + 404, sitemap, RSS, robots.txt, data/live.json
 ```
 

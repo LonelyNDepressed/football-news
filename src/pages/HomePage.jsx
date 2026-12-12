@@ -8,8 +8,47 @@ import { latestPosts, getPostsByCategory } from '../data/posts.js'
 import { SITE } from '../config.js'
 import { Freshness, MatchList, NewsList, Panel, SampleBanner, ScorersList, StandingsTable } from '../components/live.jsx'
 import { SNAPSHOT } from '../data/live.js'
-import { latestResults, nextFixtures } from '../lib/live.js'
+import { formatDay, formatTime, latestResults, nextFixtures } from '../lib/live.js'
 import { useMounted } from '../lib/useMounted.js'
+import { getTeam, teamDataUrl, useFavouriteTeam } from '../lib/teams.js'
+import { usePageData } from '../lib/pageData.js'
+import { TeamBadge } from '../components/team.jsx'
+
+function YourTeamStrip({ slug }) {
+  const team = getTeam(slug)
+  const { data } = usePageData(`team:${slug}`, teamDataUrl(slug))
+  const next = data?.matches?.find((m) => m.status === 'TIMED' || m.status === 'SCHEDULED' || m.status === 'IN_PLAY')
+  const headlines = (data?.news || []).slice(0, 3)
+  return (
+    <section className="mt-10 overflow-hidden rounded-2xl" style={{ background: team.colors.primary, color: team.colors.onPrimary }} aria-label="Your team">
+      <div className="grid gap-4 p-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center">
+        <div className="flex items-center gap-3">
+          <TeamBadge team={team} />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest opacity-80">Your team</p>
+            <p className="font-display text-xl">{team.short}</p>
+          </div>
+        </div>
+        <ul className="min-w-0 space-y-1 text-sm">
+          {next && (
+            <li className="font-semibold">
+              Next: {next.home.id === team.id ? `vs ${next.away.name}` : `at ${next.home.name}`} ·{' '}
+              {formatDay(next.utcDate)} {formatTime(next.utcDate)}
+            </li>
+          )}
+          {headlines.map((n) => (
+            <li key={n.link + n.title} className="truncate opacity-90">
+              <a href={n.link} target="_blank" rel="noopener noreferrer nofollow" className="hover:underline">{n.title}</a>
+            </li>
+          ))}
+        </ul>
+        <Link to={`/teams/${team.slug}`} className="justify-self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-ink-900 hover:bg-white/90">
+          Open {team.short} hub →
+        </Link>
+      </div>
+    </section>
+  )
+}
 
 const BIG = ['PL', 'PD', 'SA', 'BL1', 'FL1', 'CL', 'WC', 'EC']
 
@@ -70,6 +109,7 @@ function LiveSection() {
 }
 
 export default function HomePage() {
+  const { slug: favourite } = useFavouriteTeam()
   const posts = latestPosts()
   const [featured, ...rest] = posts
   const secondary = rest.slice(0, 2)
@@ -114,6 +154,24 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-6xl px-4">
+        {favourite ? (
+          <YourTeamStrip slug={favourite} />
+        ) : (
+          SNAPSHOT.teams.length > 0 && (
+            <Link
+              to="/teams"
+              className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 ring-1 ring-ink-100 transition hover:shadow-md"
+            >
+              <span>
+                <span className="block font-display text-xl text-ink-900">Follow your team</span>
+                <span className="block text-sm text-ink-500">
+                  Transfer news, manager updates, fixtures, and squad for {SNAPSHOT.teams.length} clubs and national teams.
+                </span>
+              </span>
+              <span className="rounded-full bg-pitch-600 px-4 py-2 text-sm font-bold text-white">Pick your team →</span>
+            </Link>
+          )
+        )}
         <section className="mt-10 grid gap-6 lg:grid-cols-3" aria-label="Featured">
           <div className="lg:col-span-2">
             <PostCard post={featured} variant="feature" />

@@ -22,6 +22,10 @@ export function formatDay(iso, timeZone) {
   )
 }
 
+export function formatShortDay(iso, timeZone) {
+  return new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso))
+}
+
 export function formatTime(iso, timeZone) {
   return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hour12: false }).format(
     new Date(iso),
